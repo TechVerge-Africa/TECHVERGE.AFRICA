@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/logo.png',
-        width: 563,
-        height: 400,
+        width: 911,
+        height: 282,
         alt: 'Techverge Africa Ltd Logo',
       },
     ],

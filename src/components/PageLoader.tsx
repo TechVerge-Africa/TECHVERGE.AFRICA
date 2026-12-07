@@ -124,9 +124,9 @@ export default function PageLoader() {
             <circle cx="88" cy="88" r="80" fill="none" stroke="#5BAA42" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="130 373" strokeDashoffset="-252" />
           </svg>
 
-          {/* The logo, unchanged, with the lock-up text */}
+          {/* The TV mark with the lock-up text */}
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5">
-            <Image src="/images/logo.png" alt="" width={62} height={44} priority />
+            <Image src="/images/logo-mark.png" alt="" width={64} height={42} priority />
             <span className="font-brand text-[13px] leading-none text-ink whitespace-nowrap">
               <span className="font-bold">Techverge</span> <span className="text-ink-muted">Africa</span>
             </span>

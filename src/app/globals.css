@@ -4,6 +4,12 @@
 
 /* Techverge Africa: Brand Guidelines v1.0 */
 
+:root {
+  --font-oswald: 'Oswald', 'Arial Narrow', Arial, sans-serif;
+  --font-roboto: 'Roboto', Arial, system-ui, sans-serif;
+  --font-sora: 'Sora', Arial, system-ui, sans-serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

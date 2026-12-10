@@ -1,17 +1,10 @@
 import type { Metadata } from 'next';
-import { Oswald, Roboto, Sora } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppBot from '@/components/WhatsAppBot';
 import PageLoader from '@/components/PageLoader';
 import RevealObserver from '@/components/RevealObserver';
-
-// Typefaces: Oswald for all titles and headings, Roboto for all other text, Sora for the logo wordmark.
-const sora = Sora({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--font-sora', display: 'swap' });
-const oswald = Oswald({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-oswald', display: 'swap' });
-// Roboto (variable, all weights): every non-title text across the site.
-const roboto = Roboto({ subsets: ['latin'], variable: '--font-roboto', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://techverge.africa'),
@@ -110,7 +103,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sora.variable} ${oswald.variable} ${roboto.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@300;400;500;700&family=Sora:wght@400;600;700&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-surface-0 text-ink font-sans antialiased flex flex-col">
         <script
           type="application/ld+json"

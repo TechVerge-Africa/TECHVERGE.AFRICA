@@ -16,46 +16,46 @@ const roboto = Roboto({ subsets: ['latin'], variable: '--font-roboto', display: 
 export const metadata: Metadata = {
   metadataBase: new URL('https://techverge.africa'),
   title: {
-    default: 'Techverge Africa Ltd | Engineering the Future of African Enterprise',
-    template: '%s | Techverge Africa Ltd',
+    default: 'TechVerge Africa | Technology & Innovation Company',
+    template: '%s | TechVerge Africa',
   },
   description:
-    'Techverge Africa Ltd delivers production-grade software development, secure cloud infrastructure, and custom AI integrations built to scale your business across the continent.',
+    'TechVerge Africa Ltd is a Ghanaian technology and innovation company advancing software engineering, artificial intelligence, digital infrastructure and applied research. We develop intelligent systems, digital products and technology solutions for Africa and the world.',
   keywords: [
-    'Techverge Africa Ltd',
-    'Ghana software development',
-    'Kumasi tech company',
-    'Enterprise software Ghana',
-    'Cloud computing Africa',
-    'Artificial intelligence Africa',
+    'TechVerge Africa Ltd',
+    'technology and innovation company Ghana',
+    'software engineering Africa',
+    'artificial intelligence Ghana',
+    'cloud infrastructure Africa',
+    'applied technology research',
     'IT consultancy Kumasi',
-    'Digital transformation Africa',
+    'digital transformation Africa',
   ],
-  authors: [{ name: 'Techverge Africa Ltd', url: 'https://techverge.africa' }],
-  creator: 'Techverge Africa Ltd',
-  publisher: 'Techverge Africa Ltd',
+  authors: [{ name: 'TechVerge Africa Ltd', url: 'https://techverge.africa' }],
+  creator: 'TechVerge Africa Ltd',
+  publisher: 'TechVerge Africa Ltd',
   openGraph: {
     type: 'website',
     locale: 'en_GH',
     url: 'https://techverge.africa',
-    siteName: 'Techverge Africa Ltd',
-    title: 'Techverge Africa Ltd | Engineering the Future of African Enterprise',
+    siteName: 'TechVerge Africa Ltd',
+    title: 'TechVerge Africa | Technology & Innovation Company',
     description:
-      'Techverge Africa Ltd delivers production-grade software development, secure cloud infrastructure, and custom AI integrations built to scale your business across the continent.',
+      'TechVerge Africa Ltd is a Ghanaian technology and innovation company advancing software engineering, artificial intelligence, digital infrastructure and applied research.',
     images: [
       {
         url: '/images/logo.png',
         width: 911,
         height: 282,
-        alt: 'Techverge Africa Ltd Logo',
+        alt: 'TechVerge Africa Ltd Logo',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Techverge Africa Ltd | Engineering the Future of African Enterprise',
+    title: 'TechVerge Africa | Technology & Innovation Company',
     description:
-      'Production-grade software development, secure cloud infrastructure, and custom AI integrations built for African enterprise.',
+      'TechVerge Africa Ltd is a Ghanaian technology and innovation company building intelligent systems, digital products and infrastructure through research and engineering.',
     images: ['/images/logo.png'],
   },
   icons: {
@@ -68,6 +68,42 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationGraphJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://techverge.africa/#organization',
+      name: 'TechVerge Africa Ltd',
+      url: 'https://techverge.africa',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://techverge.africa/images/logo.png',
+        width: 911,
+        height: 282,
+      },
+      description:
+        'TechVerge Africa Ltd is a Ghanaian technology and innovation company advancing software engineering, artificial intelligence, digital infrastructure and applied research. We develop intelligent systems, digital products and technology solutions for Africa and the world.',
+      email: 'info@techverge.africa',
+      telephone: ['+233591507448', '+233249819285'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Kumasi',
+        addressRegion: 'Ashanti Region',
+        addressCountry: 'GH',
+      },
+      areaServed: ['Ghana', 'Africa', 'Worldwide'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://techverge.africa/#website',
+      url: 'https://techverge.africa',
+      name: 'TechVerge Africa Ltd',
+      publisher: { '@id': 'https://techverge.africa/#organization' },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -76,6 +112,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sora.variable} ${oswald.variable} ${roboto.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-surface-0 text-ink font-sans antialiased flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationGraphJsonLd) }}
+        />
         {/* Skip to main content for accessibility */}
         <a
           href="#main-content"

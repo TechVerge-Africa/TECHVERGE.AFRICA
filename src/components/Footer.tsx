@@ -46,8 +46,8 @@ export default function Footer() {
               <Logo size={30} tone="light" />
             </Link>
 
-            <p className="mt-6 max-w-[34ch] leading-relaxed">
-              <strong className="font-semibold text-white">Techverge Africa Ltd.</strong> We build innovative solutions through research for Africa and the world—engineering next-generation software, cloud, and AI solutions.
+            <p className="mt-6 max-w-[38ch] leading-relaxed">
+              <strong className="font-semibold text-white">TechVerge Africa Ltd</strong> is a Ghanaian technology and innovation company advancing software engineering, artificial intelligence, digital infrastructure and applied research. We develop intelligent systems, digital products and technology solutions for Africa and the world.
             </p>
 
             <address className="mt-6 space-y-1 not-italic leading-relaxed">

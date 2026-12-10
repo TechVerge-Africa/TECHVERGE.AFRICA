@@ -3,42 +3,50 @@
 import React, { useEffect, useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, ArrowUpRight, ChevronDown } from 'lucide-react';
 
-const serviceOptions = [
-  'Software Development & Engineering',
-  'Cloud Computing & Infrastructure',
-  'Artificial Intelligence & Data Solutions',
-  'Strategic IT Consultancy',
+const inquiryOptions = [
+  'General Inquiry',
+  'Business & Enterprise Solutions',
+  'Technology Partnerships',
   'Research & Development',
-  'Software Solutions',
-  'General Inquiry / Partnership',
+  'Product Inquiries',
+  'Careers & Opportunities',
+  'Other',
 ];
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     fullName: '',
-    company: '',
     email: '',
-    phone: '',
-    service: serviceOptions[0],
+    organisation: '',
+    subject: '',
+    inquiryType: inquiryOptions[0],
     message: '',
   });
 
-  // Preselect the service when arriving from a Services page button (/contact?service=...).
-  // Page titles can be longer than the dropdown labels, so match on either one starting with the other.
+  // Preselect the inquiry type when arriving from a Services page button (/contact?service=...).
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get('service');
     if (!wanted) return;
     const w = wanted.toLowerCase();
-    const match = serviceOptions.find((o) => {
-      const l = o.toLowerCase();
-      return l === w || w.startsWith(l) || l.startsWith(w);
-    });
-    if (match) setFormData((prev) => ({ ...prev, service: match }));
+    if (w.includes('research')) {
+      setFormData((prev) => ({ ...prev, inquiryType: 'Research & Development' }));
+    } else if (w.includes('ready-to-deploy') || w.includes('product')) {
+      setFormData((prev) => ({ ...prev, inquiryType: 'Product Inquiries' }));
+    } else {
+      const match = inquiryOptions.find((o) => {
+        const l = o.toLowerCase();
+        return l === w || w.startsWith(l) || l.startsWith(w);
+      });
+      setFormData((prev) => ({
+        ...prev,
+        inquiryType: match ?? 'Business & Enterprise Solutions',
+      }));
+    }
   }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  type FieldName = 'fullName' | 'email' | 'message';
+  type FieldName = 'fullName' | 'email' | 'subject' | 'message';
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
 
   const handleChange = (
@@ -59,11 +67,14 @@ export default function ContactForm() {
     if (!formData.email.trim() || !formData.email.includes('@')) {
       next.email = 'Please enter a valid email address.';
     }
+    if (!formData.subject.trim()) {
+      next.subject = 'Please enter a subject.';
+    }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
       next.message = 'Please enter a message with at least 10 characters.';
     }
     setErrors(next);
-    const firstInvalid = (['fullName', 'email', 'message'] as FieldName[]).find((f) => next[f]);
+    const firstInvalid = (['fullName', 'email', 'subject', 'message'] as FieldName[]).find((f) => next[f]);
     if (firstInvalid) {
       document.getElementById(firstInvalid)?.focus();
       return;
@@ -79,7 +90,7 @@ export default function ContactForm() {
 
   if (submitted) {
     const whatsappText = encodeURIComponent(
-      `Hello Techverge Africa! I just submitted an inquiry on your website:\n\n*Name:* ${formData.fullName}\n*Company:* ${formData.company || 'N/A'}\n*Email:* ${formData.email}\n*Phone:* ${formData.phone || 'N/A'}\n*Service:* ${formData.service}\n*Message:* ${formData.message}`
+      `Hello TechVerge Africa! I just submitted an inquiry on your website:\n\n*Name:* ${formData.fullName}\n*Email:* ${formData.email}\n*Organisation:* ${formData.organisation || 'N/A'}\n*Subject:* ${formData.subject}\n*Inquiry Type:* ${formData.inquiryType}\n*Message:* ${formData.message}`
     );
 
     return (
@@ -112,10 +123,10 @@ export default function ContactForm() {
               setSubmitted(false);
               setFormData({
                 fullName: '',
-                company: '',
                 email: '',
-                phone: '',
-                service: serviceOptions[0],
+                organisation: '',
+                subject: '',
+                inquiryType: inquiryOptions[0],
                 message: '',
               });
             }}
@@ -136,7 +147,7 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-      {/* Row 1: Name & Company */}
+      {/* Row 1: Full Name & Email Address */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="fullName" className={labelCls}>
@@ -160,25 +171,6 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="company" className={labelCls}>
-            Company / Organization
-          </label>
-          <input
-            type="text"
-            id="company"
-            name="company"
-            autoComplete="organization"
-            value={formData.company}
-            onChange={handleChange}
-            placeholder="e.g. Mensah Enterprises"
-            className={inputCls}
-          />
-        </div>
-      </div>
-
-      {/* Row 2: Email & Phone */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
           <label htmlFor="email" className={labelCls}>
             Email Address <span className="text-action-primary">*</span>
           </label>
@@ -199,54 +191,76 @@ export default function ContactForm() {
           />
           <FieldError id="email-error" message={errors.email} />
         </div>
+      </div>
 
+      {/* Row 2: Organisation (Optional) & Inquiry Type */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="phone" className={labelCls}>
-            Phone Number
+          <label htmlFor="organisation" className={labelCls}>
+            Organisation <span className="text-ink-muted font-normal">(Optional)</span>
           </label>
           <input
-            type="tel"
-            id="phone"
-            name="phone"
-            autoComplete="tel"
-            inputMode="tel"
-            value={formData.phone}
+            type="text"
+            id="organisation"
+            name="organisation"
+            autoComplete="organization"
+            value={formData.organisation}
             onChange={handleChange}
-            placeholder="+233 50 123 4567"
+            placeholder="e.g. Mensah Enterprises"
             className={inputCls}
           />
         </div>
-      </div>
 
-      {/* Row 3: Service Selection Dropdown */}
-      <div>
-        <label htmlFor="service" className={labelCls}>
-          What service do you need?
-        </label>
-        <div className="relative">
-          <select
-            id="service"
-            name="service"
-            value={formData.service}
-            onChange={handleChange}
-            className={`${inputCls} appearance-none pr-10 cursor-pointer`}
-          >
-            {serviceOptions.map((opt) => (
-              <option key={opt} value={opt}>
-                {opt}
-              </option>
-            ))}
-          </select>
-          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-ink-muted">
-            <ChevronDown strokeWidth={1.75} size={16} />
+        <div>
+          <label htmlFor="inquiryType" className={labelCls}>
+            Inquiry Type
+          </label>
+          <div className="relative">
+            <select
+              id="inquiryType"
+              name="inquiryType"
+              value={formData.inquiryType}
+              onChange={handleChange}
+              className={`${inputCls} appearance-none pr-10 cursor-pointer`}
+            >
+              {inquiryOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-ink-muted">
+              <ChevronDown strokeWidth={1.75} size={16} />
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* Row 3: Subject */}
+      <div>
+        <label htmlFor="subject" className={labelCls}>
+          Subject <span className="text-action-primary">*</span>
+        </label>
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          required
+          aria-required="true"
+          aria-invalid={!!errors.subject}
+          aria-describedby={errors.subject ? 'subject-error' : undefined}
+          value={formData.subject}
+          onChange={handleChange}
+          placeholder="How can we help?"
+          className={fieldCls(!!errors.subject)}
+        />
+        <FieldError id="subject-error" message={errors.subject} />
       </div>
 
       {/* Row 4: Message */}
       <div>
         <label htmlFor="message" className={labelCls}>
-          Project Details / Message <span className="text-action-primary">*</span>
+          Message <span className="text-action-primary">*</span>
         </label>
         <textarea
           id="message"
@@ -258,7 +272,7 @@ export default function ContactForm() {
           aria-describedby={errors.message ? 'message-error' : undefined}
           value={formData.message}
           onChange={handleChange}
-          placeholder="Tell us about your project requirements, technical challenges, or scaling goals..."
+          placeholder="Tell us about your project, challenge, or collaboration idea..."
           className={`${fieldCls(!!errors.message)} resize-y`}
         />
         <FieldError id="message-error" message={errors.message} />

@@ -32,7 +32,7 @@ export default function Navbar() {
     };
   }, [isMobileOpen]);
 
-  // Close mobile drawer on ESC
+  // Close mobile drawer on ESC and lock background scroll while open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsMobileOpen(false);
@@ -41,14 +41,24 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMobileOpen]);
+
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
     return pathname.startsWith(href);
   };
 
   return (
-    // Header: sticky and white with a thin bottom line
-    <header className="sticky top-0 z-50 w-full bg-surface-1 border-b border-line font-heading tracking-[0.02em]">
+    <>
+      {/* Header: fixed at top across every viewport so it never moves on scroll */}
+      <header className="fixed top-0 inset-x-0 z-[90] w-full bg-surface-1/95 backdrop-blur-sm border-b border-line font-heading tracking-[0.02em]">
       {/* Brand strip: blue, orange and green converging, as in the V mark */}
       <BrandBar className="h-1.5" />
       <div className="container-site relative">
@@ -116,46 +126,67 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {isMobileOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[70px] md:top-[78px] z-40 bg-surface-1 lg:hidden flex flex-col justify-between px-4 pt-4 pb-8 overflow-y-auto border-t border-line">
-          <nav aria-label="Mobile" className="flex flex-col">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileOpen(false)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex items-center justify-between py-4 border-b border-line font-heading text-2xl font-semibold transition-colors ${
-                    active ? 'text-action-primary border-l-4 border-l-brand-blue pl-3' : 'text-ink hover:text-brand-green-deep'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  <ArrowRight
-                    size={20}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className={active ? 'text-brand-orange' : 'text-ink-muted'}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
+      </header>
 
-          <div className="pt-8 space-y-4">
-            <Link
-              href="/contact"
-              onClick={() => setIsMobileOpen(false)}
-              className="w-full flex items-center justify-center gap-2 min-h-12 py-3 rounded-button bg-action-primary text-white font-semibold text-base hover:bg-action-hover transition-colors"
-            >
-              <span>Book a Consultation</span>
-              <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
-            </Link>
-          </div>
+      {/* Spacer matching fixed header height (6px BrandBar + 64px/72px bar + 1px border) */}
+      <div className="h-[71px] md:h-[79px] shrink-0" aria-hidden="true" />
+
+      {/* Mobile Drawer Backdrop */}
+      <div
+        onClick={() => setIsMobileOpen(false)}
+        aria-hidden="true"
+        className={`fixed inset-x-0 bottom-0 top-[71px] md:top-[79px] z-[94] bg-ink/40 backdrop-blur-[2px] lg:hidden transition-opacity duration-300 ${
+          isMobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      />
+
+      {/* Mobile Slide-In Drawer (highest nav z-index so no section interferes) */}
+      <div
+        aria-hidden={!isMobileOpen}
+        className={`fixed top-[71px] md:top-[79px] right-0 bottom-0 w-full sm:max-w-sm z-[95] bg-surface-1 lg:hidden flex flex-col justify-between px-6 pt-4 pb-8 overflow-y-auto border-t sm:border-l border-line shadow-2xl transition-all duration-300 ease-out ${
+          isMobileOpen
+            ? 'translate-x-0 opacity-100 visible pointer-events-auto'
+            : 'translate-x-full opacity-0 invisible pointer-events-none'
+        }`}
+      >
+        <nav aria-label="Mobile" className="flex flex-col">
+          {navLinks.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsMobileOpen(false)}
+                tabIndex={isMobileOpen ? 0 : -1}
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center justify-between py-4 border-b border-line font-heading text-2xl font-semibold transition-colors ${
+                  active ? 'text-action-primary border-l-4 border-l-brand-blue pl-3' : 'text-ink hover:text-brand-green-deep'
+                }`}
+              >
+                <span>{link.name}</span>
+                <ArrowRight
+                  size={20}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className={active ? 'text-brand-orange' : 'text-ink-muted'}
+                />
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="pt-8 space-y-4">
+          <Link
+            href="/contact"
+            onClick={() => setIsMobileOpen(false)}
+            tabIndex={isMobileOpen ? 0 : -1}
+            className="w-full flex items-center justify-center gap-2 min-h-12 py-3 rounded-button bg-action-primary text-white font-semibold text-base hover:bg-action-hover transition-colors"
+          >
+            <span>Book a Consultation</span>
+            <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
         </div>
-      )}
-    </header>
+      </div>
+    </>
   );
 }

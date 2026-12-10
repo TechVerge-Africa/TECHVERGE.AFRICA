@@ -11,9 +11,23 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: { absolute: 'About Us | Techverge Africa Ltd' },
+  title: { absolute: 'About TechVerge Africa | Our Mission, Vision & Team' },
   description:
-    'Driving digital evolution from the heart of Ashanti. Learn about Techverge Africa Ltd, our mission, vision, and engineering leadership in Kumasi, Ghana.',
+    'Discover TechVerge Africa Ltd, a Ghanaian technology and innovation company advancing software engineering, artificial intelligence, digital infrastructure and research.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: 'About TechVerge Africa | Our Mission, Vision & Team',
+    description:
+      'Discover TechVerge Africa Ltd, a Ghanaian technology and innovation company advancing software engineering, artificial intelligence, digital infrastructure and research.',
+    url: 'https://techverge.africa/about',
+  },
+  twitter: {
+    title: 'About TechVerge Africa | Our Mission, Vision & Team',
+    description:
+      'Discover TechVerge Africa Ltd, a Ghanaian technology and innovation company advancing software engineering, artificial intelligence, digital infrastructure and research.',
+  },
 };
 
 const executiveLeadership = [
@@ -89,13 +103,10 @@ export default function AboutPage() {
               
               <div className="space-y-4 text-base text-ink-muted leading-relaxed">
                 <p>
-                  Incorporated in the Republic of Ghana, <strong>Techverge Africa Ltd</strong> was founded with a singular, disruptive vision: to build the foundational software ecosystem that will power Africa&apos;s digital economy. We build innovative solutions through research for Africa and the world.
+                  <strong>TechVerge Africa Ltd</strong> is a technology and innovation company focused on advancing Africa&apos;s digital future. Through research, engineering and product development, we build software, intelligent systems and digital infrastructure that address real-world challenges.
                 </p>
                 <p>
-                  Headquartered in Kumasi, we combine deep, localized regional insights with global technology standards. We don&apos;t just act as vendors; we step in as dedicated technology partners to forward-thinking enterprises, growing startups, and public institutions looking to make an impact.
-                </p>
-                <p>
-                  By treating software architecture, enterprise cloud, and practical artificial intelligence as interconnected systems, we help organizations break through infrastructural barriers and achieve sustained operational sovereignty.
+                  We work across emerging technologies and enterprise solutions, combining local understanding with global engineering standards.
                 </p>
               </div>
             </div>
@@ -130,7 +141,7 @@ export default function AboutPage() {
                   Our Mission
                 </h3>
                 <p className="text-base text-ink-muted leading-relaxed font-medium">
-                  To accelerate African digital transformation by delivering resilient software products and high-impact IT infrastructure.
+                  To advance Africa&apos;s technological development through research, engineering and the creation of impactful digital solutions.
                 </p>
               </div>
 
@@ -153,7 +164,7 @@ export default function AboutPage() {
                   Our Vision
                 </h3>
                 <p className="text-base text-ink-muted leading-relaxed font-medium">
-                  To evolve into Africa&apos;s leading tech conglomerate, fostering innovation, engineering breakthrough products, and backing the next generation of tech builders.
+                  To become a leading African technology company, recognised for developing transformative products, advancing research and building technologies with global impact.
                 </p>
               </div>
 

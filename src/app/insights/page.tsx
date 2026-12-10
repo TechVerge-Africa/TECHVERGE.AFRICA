@@ -10,9 +10,23 @@ import {
 import { BrandStripes } from '@/components/Brand';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Insights & Technical Perspectives | Techverge Africa Ltd' },
+  title: { absolute: 'Technology Insights & Research | TechVerge Africa' },
   description:
-    'In-depth engineering analyses, cloud architecture whitepapers, and artificial intelligence perspectives for modern African enterprises.',
+    'Explore technical insights, engineering perspectives and research on artificial intelligence, software engineering, cloud infrastructure and emerging technologies.',
+  alternates: {
+    canonical: '/insights',
+  },
+  openGraph: {
+    title: 'Technology Insights & Research | TechVerge Africa',
+    description:
+      'Explore technical insights, engineering perspectives and research on artificial intelligence, software engineering, cloud infrastructure and emerging technologies.',
+    url: 'https://techverge.africa/insights',
+  },
+  twitter: {
+    title: 'Technology Insights & Research | TechVerge Africa',
+    description:
+      'Explore technical insights, engineering perspectives and research on artificial intelligence, software engineering, cloud infrastructure and emerging technologies.',
+  },
 };
 
 const articles = [

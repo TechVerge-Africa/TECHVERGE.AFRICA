@@ -4,9 +4,12 @@ import { ArrowLeft, Mail } from 'lucide-react';
 import { BrandStripes } from '@/components/Brand';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Privacy Policy | Techverge Africa Ltd' },
+  title: { absolute: 'Privacy Policy | TechVerge Africa Ltd' },
   description:
-    'Privacy Policy and institutional data governance principles for Techverge Africa Ltd, incorporated in Ghana.',
+    'Privacy Policy and institutional data governance principles for TechVerge Africa Ltd, incorporated in Ghana.',
+  alternates: {
+    canonical: '/privacy',
+  },
 };
 
 export default function PrivacyPage() {

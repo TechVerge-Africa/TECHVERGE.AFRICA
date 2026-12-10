@@ -5,9 +5,23 @@ import { Mail, Phone, MapPin, MessageSquare, Clock, ShieldCheck, ArrowUpRight } 
 import { BrandStripes } from '@/components/Brand';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Contact Us | Partner With Techverge Africa Ltd' },
+  title: { absolute: 'Contact TechVerge Africa | Technology & Innovation Ghana' },
   description:
-    'Let’s build something massive together. Tell us about your project requirements, technical challenges, or scaling goals. Headquartered in Kumasi, Ghana.',
+    'Contact TechVerge Africa Ltd in Ghana for technology solutions, software engineering, AI development, research collaborations and strategic partnerships.',
+  alternates: {
+    canonical: '/contact',
+  },
+  openGraph: {
+    title: 'Contact TechVerge Africa | Technology & Innovation Ghana',
+    description:
+      'Contact TechVerge Africa Ltd in Ghana for technology solutions, software engineering, AI development, research collaborations and strategic partnerships.',
+    url: 'https://techverge.africa/contact',
+  },
+  twitter: {
+    title: 'Contact TechVerge Africa | Technology & Innovation Ghana',
+    description:
+      'Contact TechVerge Africa Ltd in Ghana for technology solutions, software engineering, AI development, research collaborations and strategic partnerships.',
+  },
 };
 
 export default function ContactPage() {
@@ -20,11 +34,14 @@ export default function ContactPage() {
         <div className="relative container-site">
           <div className="max-w-3xl">
             <span className="accent-line" aria-hidden="true" />
+            <span className="eyebrow mb-3">
+              Get in Touch
+            </span>
             <h1 className="text-h1 mb-6">
-              Let&apos;s Build Something <span className="text-action-primary">Massive Together.</span>
+              Let&apos;s Build Something <span className="text-action-primary">That Matters.</span>
             </h1>
             <p className="text-lg text-ink-muted leading-relaxed">
-              We build innovative solutions through research for Africa and the world. Tell us about your project requirements, technical challenges, or scaling goals. Our engineering team will review and get back to you within 24 hours.
+              Have a project in mind, a technology challenge to solve, or an idea worth exploring? We&apos;d love to hear from you. Connect with TechVerge Africa Ltd to discuss business opportunities, technology solutions, research or potential collaborations.
             </p>
           </div>
         </div>
@@ -33,16 +50,44 @@ export default function ContactPage() {
       {/* ── MAIN CONTENT ── */}
       <section className="py-16 md:py-24 bg-surface-0 border-b border-line">
         <div className="container-site">
+          {/* Inquiry Focus Summary Cards */}
+          <div data-reveal-group className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 lg:mb-16">
+            <div className="p-6 rounded-card bg-surface-1 border border-line border-t-4 border-t-brand-blue">
+              <h2 className="text-base font-bold text-ink mb-1.5">
+                Business &amp; Enterprise Solutions
+              </h2>
+              <p className="text-sm text-ink-muted leading-relaxed">
+                Develop custom technology, streamline operations, and modernise your digital infrastructure.
+              </p>
+            </div>
+            <div className="p-6 rounded-card bg-surface-1 border border-line border-t-4 border-t-brand-green">
+              <h2 className="text-base font-bold text-ink mb-1.5">
+                Research &amp; Innovation
+              </h2>
+              <p className="text-sm text-ink-muted leading-relaxed">
+                Explore emerging technologies, conduct applied research, and build intelligent solutions.
+              </p>
+            </div>
+            <div className="p-6 rounded-card bg-surface-1 border border-line border-t-4 border-t-brand-orange">
+              <h2 className="text-base font-bold text-ink mb-1.5">
+                Partnerships &amp; Collaborations
+              </h2>
+              <p className="text-sm text-ink-muted leading-relaxed">
+                Partner with us across organisations, institutions, and research teams for lasting impact.
+              </p>
+            </div>
+          </div>
+
           <div data-reveal-group className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             
             {/* Left: Contact Info & Value Props (5 cols) */}
             <div className="lg:col-span-5 flex flex-col gap-8">
               <div>
                 <h2 className="text-h2 mb-4">
-                  Let&apos;s discuss your project
+                  Let&apos;s Start a Conversation
                 </h2>
                 <p className="text-base text-ink-muted leading-relaxed">
-                  Whether you need custom software, cloud infrastructure, AI solutions, or strategic consulting, our team is ready to collaborate.
+                  Whether you&apos;re looking to develop a digital product, explore AI solutions, strengthen your infrastructure or collaborate on emerging technologies, our team is ready to hear from you.
                 </p>
               </div>
 
@@ -125,7 +170,7 @@ export default function ContactPage() {
                   Send Us a Message
                 </h3>
                 <p className="text-sm sm:text-base text-ink-muted mt-1 leading-relaxed">
-                  Fill out the form below and our team will get back to you within 24 hours.
+                  Have a question or want to discuss an opportunity? Complete the form below and our team will get back to you.
                 </p>
               </div>
 

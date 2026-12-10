@@ -4,9 +4,12 @@ import { ArrowLeft, Mail } from 'lucide-react';
 import { BrandStripes } from '@/components/Brand';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Terms of Service | Techverge Africa Ltd' },
+  title: { absolute: 'Terms of Service | TechVerge Africa Ltd' },
   description:
-    'Commercial terms of service, engagement protocols, and software warranties for Techverge Africa Ltd.',
+    'Commercial terms of service, engagement protocols, and software warranties for TechVerge Africa Ltd.',
+  alternates: {
+    canonical: '/terms',
+  },
 };
 
 export default function TermsPage() {

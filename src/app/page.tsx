@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -15,10 +16,24 @@ import {
 } from 'lucide-react';
 import { BrandBar, BrandStripes, tone } from '@/components/Brand';
 
-export const metadata = {
-  title: { absolute: 'Techverge Africa Ltd | Engineering the Future of African Enterprise' },
+export const metadata: Metadata = {
+  title: { absolute: 'TechVerge Africa | Technology & Innovation Company' },
   description:
-    'Techverge Africa Ltd builds innovative solutions through research for Africa and the world, delivering production-grade software, secure cloud infrastructure, and custom AI integrations.',
+    'TechVerge Africa Ltd is a Ghanaian technology and innovation company building intelligent systems, digital products and infrastructure through research and engineering.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'TechVerge Africa | Technology & Innovation Company',
+    description:
+      'TechVerge Africa Ltd is a Ghanaian technology and innovation company building intelligent systems, digital products and infrastructure through research and engineering.',
+    url: 'https://techverge.africa',
+  },
+  twitter: {
+    title: 'TechVerge Africa | Technology & Innovation Company',
+    description:
+      'TechVerge Africa Ltd is a Ghanaian technology and innovation company building intelligent systems, digital products and infrastructure through research and engineering.',
+  },
 };
 
 /**
@@ -56,7 +71,7 @@ const previewServices = [
     number: '01',
     id: 'software-dev',
     title: 'Software Development & Engineering',
-    desc: 'Custom enterprise web platforms, mobile applications (iOS/Android), and robust API backend architectures.',
+    desc: 'We design and build robust digital products, applications and enterprise systems that solve complex problems and support business growth.',
     link: '/services#software-development',
     icon: Code,
   },
@@ -64,7 +79,7 @@ const previewServices = [
     number: '02',
     id: 'cloud-infra',
     title: 'Cloud Computing & Infrastructure',
-    desc: 'DevOps pipelines, high-availability hybrid clouds, serverless architectures, and multi-cloud cost reduction.',
+    desc: 'We architect, deploy and manage secure, scalable cloud environments and digital infrastructure that support modern computing needs.',
     link: '/services#cloud-infrastructure',
     icon: Cloud,
   },
@@ -72,7 +87,7 @@ const previewServices = [
     number: '03',
     id: 'ai-solutions',
     title: 'Artificial Intelligence & Data Solutions',
-    desc: 'Predictive analytics engines, automated process extraction, and private sovereign language model deployments.',
+    desc: 'We develop intelligent applications and data-driven solutions using AI, machine learning and advanced analytics to unlock new possibilities.',
     link: '/services#artificial-intelligence',
     icon: Cpu,
   },
@@ -80,7 +95,7 @@ const previewServices = [
     number: '04',
     id: 'it-consulting',
     title: 'Strategic IT Consultancy',
-    desc: 'Tech stack audits, digital transformation roadmaps, cybersecurity reviews, and enterprise systems design.',
+    desc: 'We help organisations navigate technology decisions, modernise operations and identify opportunities for digital transformation.',
     link: '/services#it-consultancy',
     icon: TrendingUp,
   },
@@ -88,15 +103,15 @@ const previewServices = [
     number: '05',
     id: 'research-dev',
     title: 'Research & Development',
-    desc: 'Applied technology research, rapid prototypes, feasibility studies, and innovation partnerships built for African contexts.',
+    desc: 'We explore emerging technologies, conduct applied research and develop innovative approaches to advancing intelligent systems and computing.',
     link: '/services#research-development',
     icon: FlaskConical,
   },
   {
     number: '06',
     id: 'software-solutions',
-    title: 'Software Solutions',
-    desc: 'Ready-to-deploy business systems and SaaS platforms, configured, integrated, and supported by a local team.',
+    title: 'Ready-to-Deploy Software Solutions',
+    desc: 'We develop adaptable software products and platforms that address practical business needs and accelerate digital adoption.',
     link: '/services#software-solutions',
     icon: Boxes,
   },
@@ -124,7 +139,7 @@ export default function HomePage() {
 
               {/* Spec Subheadline with Research Core Statement */}
               <p className="text-lg sm:text-xl text-ink-muted leading-relaxed font-normal max-w-2xl">
-                We build innovative solutions through research for Africa and the world. <strong className="text-ink font-semibold">Techverge Africa Ltd</strong> delivers production-grade software development, secure cloud infrastructure, and custom AI integrations built to scale your business across the continent.
+                We build innovative solutions through research and engineering for Africa and the world. <strong className="text-ink font-semibold">TechVerge Africa Ltd</strong> develops intelligent technologies, scalable software and secure digital infrastructure to solve real-world challenges and drive innovation.
               </p>
 
               {/* CTAs */}
@@ -220,7 +235,7 @@ export default function HomePage() {
             </h2>
             {/* Exact Spec Paragraph */}
             <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
-              In a rapidly evolving digital landscape, off-the-shelf software isn&apos;t enough. Techverge Africa Ltd bridges the gap between complex global technology and regional business realities. We design agile, secure, and highly scalable digital ecosystems that turn operational challenges into competitive advantages.
+              In a rapidly evolving digital landscape, off-the-shelf solutions aren&apos;t always enough. TechVerge Africa Ltd bridges the gap between global technology and local realities. Through research, engineering and innovation, we build intelligent, secure and scalable digital solutions that transform challenges into opportunities.
             </p>
           </div>
 
@@ -270,7 +285,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-16">
             <div>
               <span className="eyebrow mb-3">
-                Full-Stack Offerings
+                What We Do
               </span>
               <h2 className="text-h2">
                 Our Technical Capabilities
@@ -338,9 +353,9 @@ export default function HomePage() {
               <span className="eyebrow mb-2">
                 Engineering Foundations
               </span>
-              <h3 className="text-h2">
-                Built with Battle-Tested Technologies
-              </h3>
+              <h2 className="text-h2">
+                Powered by Proven Technologies
+              </h2>
             </div>
             <p className="text-sm sm:text-base text-ink-muted max-w-md">
               We leverage production-grade open-source ecosystems and enterprise clouds tailored for high concurrency, zero memory leaks, and seamless multi-region deployment.
@@ -350,27 +365,27 @@ export default function HomePage() {
           <div data-reveal-group className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4 text-sm">
             <div className="p-4 rounded-card bg-surface-1 border border-line text-center space-y-1 hover:border-action-primary/40 transition-colors">
               <span className="text-ink font-bold block">Next.js 15 / React</span>
-              <span className="text-xs text-ink-muted">High-Performance Web</span>
+              <span className="text-xs text-ink-muted">High-Performance Applications</span>
             </div>
             <div className="p-4 rounded-card bg-surface-1 border border-line text-center space-y-1 hover:border-action-primary/40 transition-colors">
               <span className="text-ink font-bold block">TypeScript / Node</span>
-              <span className="text-xs text-ink-muted">Type-Safe Backend</span>
+              <span className="text-xs text-ink-muted">Scalable Backend Systems</span>
             </div>
             <div className="p-4 rounded-card bg-surface-1 border border-line text-center space-y-1 hover:border-action-primary/40 transition-colors">
               <span className="text-ink font-bold block">Python / FastAPI</span>
-              <span className="text-xs text-ink-muted">AI &amp; Data Microservices</span>
+              <span className="text-xs text-ink-muted">AI &amp; Data Engineering</span>
             </div>
             <div className="p-4 rounded-card bg-surface-1 border border-line text-center space-y-1 hover:border-action-primary/40 transition-colors">
               <span className="text-ink font-bold block">PostgreSQL &amp; Redis</span>
-              <span className="text-xs text-ink-muted">ACID &amp; Memory Tier</span>
+              <span className="text-xs text-ink-muted">Data Management &amp; Caching</span>
             </div>
             <div className="p-4 rounded-card bg-surface-1 border border-line text-center space-y-1 hover:border-action-primary/40 transition-colors">
               <span className="text-ink font-bold block">Kubernetes &amp; Docker</span>
-              <span className="text-xs text-ink-muted">Cloud Orchestration</span>
+              <span className="text-xs text-ink-muted">Containerisation &amp; Orchestration</span>
             </div>
             <div className="p-4 rounded-card bg-surface-1 border border-line text-center space-y-1 hover:border-action-primary/40 transition-colors">
               <span className="text-ink font-bold block">AWS &amp; GCP</span>
-              <span className="text-xs text-ink-muted">Multi-Cloud Fabric</span>
+              <span className="text-xs text-ink-muted">Cloud Infrastructure</span>
             </div>
           </div>
         </div>
@@ -387,13 +402,13 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
               <div className="lg:col-span-7 space-y-6">
                 <span className="eyebrow text-brand-green-bright">
-                  Direct Local Accountability
+                  Rooted in Africa, Building for the World
                 </span>
                 <h2 className="text-h2 text-white">
-                  Driving Digital Evolution from the Heart of Ashanti.
+                  Driving Digital Innovation from the Heart of Ashanti.
                 </h2>
                 <p className="text-white/80 text-base sm:text-lg leading-relaxed">
-                  Headquartered in Kumasi, Techverge Africa Ltd combines deep regional insights with global technology standards. We partner with forward-thinking enterprises, growing startups, and public bodies ready to build production-grade technology that lasts.
+                  Headquartered in Kumasi, TechVerge Africa Ltd combines regional understanding with global technology standards. We work with businesses, startups and institutions to develop innovative technologies, advance digital transformation and solve real-world challenges.
                 </p>
                 
                 <div className="pt-2 flex flex-wrap items-center gap-3 text-sm text-white/80">
